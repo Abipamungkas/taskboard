@@ -1,0 +1,16 @@
+:root { font-family: system-ui, sans-serif; color: #1b2430; background: #f6f7f9; }
+body { margin: 0; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+.muted { color: #6b7686; font-size: 0.9rem; font-weight: 400; }
+.row { display: flex; gap: 8px; margin: 12px 0; }
+input { flex: 1; }
+input, button { font: inherit; padding: 8px 12px; border: 1px solid #cfd6e1; border-radius: 8px; background: #fff; }
+button { cursor: pointer; background: #1f3a5f; color: #fff; border-color: #1f3a5f; }
+button:disabled { opacity: 0.3; cursor: default; }
+button.ghost { background: transparent; color: #1f3a5f; border: none; padding: 2px 6px; }
+.error { background: #fde2e2; border: 1px solid #f3b4b4; padding: 8px 12px; border-radius: 8px; }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+.col { background: #eef1f5; border-radius: 10px; padding: 10px; min-height: 140px; }
+.col h2 { font-size: 1rem; margin: 0 0 8px; }
+.task { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; border: 1px solid #e3e7ee; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+.actions { display: flex; white-space: nowrap; }
