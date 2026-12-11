@@ -122,3 +122,32 @@ func TestConcurrentCreates(t *testing.T) {
 		t.Fatalf("got %d tasks, want 50", n)
 	}
 }
+
+func TestSeedIfEmpty(t *testing.T) {
+	s, _ := NewStore("")
+	n, err := s.SeedIfEmpty()
+	if err != nil || n != len(demoTasks) {
+		t.Fatalf("seed: n=%d err=%v", n, err)
+	}
+	counts := map[Status]int{}
+	for _, task := range s.List() {
+		if !task.Status.Valid() || task.Title == "" {
+			t.Fatalf("invalid demo task: %+v", task)
+		}
+		counts[task.Status]++
+	}
+	if counts[Todo] == 0 || counts[Doing] == 0 || counts[Done] == 0 {
+		t.Fatalf("demo data should fill every column: %v", counts)
+	}
+	if n, _ := s.SeedIfEmpty(); n != 0 {
+		t.Fatalf("seeding twice added %d tasks", n)
+	}
+}
+
+func TestSeedKeepsExistingTasks(t *testing.T) {
+	s, _ := NewStore("")
+	_, _ = s.Create("mine")
+	if n, _ := s.SeedIfEmpty(); n != 0 || len(s.List()) != 1 {
+		t.Fatalf("existing data was modified")
+	}
+}

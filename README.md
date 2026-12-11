@@ -27,9 +27,12 @@ cd api && go run .
 cd web && npm install && npm run dev    # http://localhost:5173
 ```
 
+## Demo data
+On first start (empty store) the API seeds 10 sample tasks across all three columns. Set `SEED=off` to disable. Existing data is never overwritten.
+
 ## Tests
 ```bash
-cd api && go test -race ./...     # handlers, validation, persistence, concurrent writes
+cd api && go test -race ./...     # handlers, validation, persistence, seeding, concurrent writes
 cd web && npm test                # API client and column logic (Vitest)
 ```
 

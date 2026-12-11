@@ -29,6 +29,9 @@ type Task struct {
 
 var ErrNotFound = errors.New("task not found")
 
+// nowUTC is a variable so tests could replace it; production uses the real clock.
+var nowUTC = func() time.Time { return time.Now().UTC() }
+
 // Store keeps tasks in memory, guarded by a mutex, and optionally persists them to a JSON file.
 type Store struct {
 	mu     sync.RWMutex
@@ -76,7 +79,7 @@ func (s *Store) List() []Task {
 func (s *Store) Create(title string) (Task, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	t := Task{ID: s.nextID, Title: title, Status: Todo, CreatedAt: time.Now().UTC()}
+	t := Task{ID: s.nextID, Title: title, Status: Todo, CreatedAt: nowUTC()}
 	s.tasks[t.ID] = t
 	s.nextID++
 	return t, s.saveLocked()
